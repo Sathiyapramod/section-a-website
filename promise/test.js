@@ -14,7 +14,7 @@ var proceedToPayment = new Promise((resolve, reject) => {
 var orderConfirmation = new Promise((resolve, reject) => {
   setTimeout(() => {
     resolve("Order has been confirmed");
-  }, 3000);
+  }, 7000);
 });
 
 var addToCart = new Promise((resolve, reject) => {
@@ -24,14 +24,14 @@ var addToCart = new Promise((resolve, reject) => {
 addToCart
   .then((response) => {
     console.log(response);
-    proceedToPayment
-      .then((response1) => {
-        // Proceed to payment
-        console.log(response1);
-      })
-      .catch((err1) => {
-        console.log(err1);
-      });
+    return proceedToPayment;
+  })
+  .then((response1) => {
+    console.log(response1);
+    return orderConfirmation;
+  })
+  .then((response2) => {
+    console.log(response2);
   })
   .catch((error) => {
     console.log(error);
